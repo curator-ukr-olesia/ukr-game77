@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Граматична Піцерія</title>
+<meta name="claude:search" content="Освітня гра-симулятор піцерії для підготовки до НМТ з української мови на тему узгодження числівників з іменниками. Гравець обирає правильні форми, щоб додати інгредієнти на піцу, випікає її в печі, а потім проходить тести у форматі НМТ з варіантами А–Д. Яскраві анімації, шпаргалка з правилами, підрахунок балів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff4e0;--ink:#3a1f12;--tom:#e23b2e;--chs:#ffc93c;--bas:#3f8f3a;--crust:#c8843f;--card:#fffaf0;--line:#efd9b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lobster,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bas);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:var(--tom);color:#fff;box-shadow:0 4px 0 #b82a20}
+.top>div{max-width:1240px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.top h1{font-size:clamp(26px,5vw,40px);flex:1 1 auto;text-shadow:2px 2px 0 #9e2219}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;color:var(--tom);border-radius:999px;padding:6px 14px;font-weight:900;font-size:15px;white-space:nowrap}
+.cheatBtn{background:var(--chs);color:var(--ink);border:0;border-radius:14px;padding:10px 16px;font-weight:900;min-height:44px;box-shadow:0 4px 0 #d49a12}
+.cheatBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #d49a12}
+@media(max-width:600px){.top{position:relative}.top>div{gap:8px}.top h1{flex-basis:100%}.chip{font-size:14px;padding:5px 11px}.cheatBtn{margin-left:auto;padding:8px 12px;font-size:15px}}
+.lead{max-width:1240px;margin:18px auto 0;padding:0 16px;font-size:clamp(16px,2.2vw,19px)}
+.lead b{color:var(--tom)}
+</style>
+<header class="top"><div>
+  <h1>Граматична Піцерія</h1>
+  <div class="stats"><span class="chip" id="ordChip">Замовлення 1/8</span><span class="chip" id="ptsChip">★ 0</span></div>
+  <button class="cheatBtn" id="cheatBtn">Рецепт узгодження</button>
+</div></header>
+<style>
+.theory{max-width:1240px;margin:0 auto;padding:24px 16px 8px}
+.theory h2{font-size:clamp(30px,5.5vw,48px);color:var(--tom);margin:6px 0 10px}
+.theory h3.sec{font:900 clamp(20px,3vw,24px)/1.25 Nunito;margin:26px 0 12px}
+.theory>p{max-width:70ch;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.tc{background:#fff;border-radius:20px;padding:16px;border-left:10px solid var(--c,var(--tom))}
+.tc h4{margin:0 0 4px;font:900 18px/1.25 Nunito}
+.tc p{margin:0 0 8px;font-size:15.5px}
+.tc .ex{background:#fff7e6;border-radius:12px;padding:8px 12px;font-weight:800;color:var(--tom);font-size:15.5px}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.flip{background:var(--chs);border:0;border-radius:18px;padding:14px 16px;min-height:84px;text-align:left;font-weight:800;font-size:17px;box-shadow:0 5px 0 #d49a12;transition:background .2s}
+.flip small{display:block;font-weight:600;font-size:14.5px;margin-top:4px;color:#5a3a22}
+.flip .fa{display:none}
+.flip.open{background:#e3f6dc;box-shadow:0 5px 0 #2a6626}
+.flip.open .fa{display:block;color:var(--bas);font-size:18px}
+.flip.open .tap{display:none}
+.flip.open small.fa{font-size:14.5px;font-weight:600;color:#2a5a26}
+.toKitchen{display:inline-block;margin:26px 0 6px;max-width:420px;text-align:center;text-decoration:none}
+</style>
+<section class="theory" id="theory">
+  <h2>Теорія: узгодження числівників з іменниками</h2>
+  <p>Перш ніж стати до печі, повторімо «рецепт». Ці правила стануть у пригоді на кухні й на НМТ.</p>
+
+  <h3 class="sec">Розряди кількісних числівників за значенням</h3>
+  <div class="grid">
+    <div class="tc" style="--c:var(--tom)"><h4>Власне кількісні</h4><p>Означають цілі числа.</p><div class="ex">вісім, десять, одинадцять, сто, тисяча</div></div>
+    <div class="tc" style="--c:var(--chs)"><h4>Дробові</h4><p>Кількість частин у складі цілого.</p><div class="ex">дві цілі, три десяті, півтора, півтори, півтораста</div></div>
+    <div class="tc" style="--c:var(--bas)"><h4>Збірні</h4><p>Кількість предметів як одне ціле.</p><div class="ex">двоє, троє, четверо, десятеро, обидва, обидві</div></div>
+    <div class="tc" style="--c:var(--crust)"><h4>Неозначено-кількісні</h4><p>Точно не визначена кількість.</p><div class="ex">багато, мало, чимало, кілька, декілька, кільканадцять</div></div>
+  </div>
+
+  <h3 class="sec">Числівники за будовою</h3>
+  <div class="grid">
+    <div class="tc" style="--c:#a8231b"><h4>Прості</h4><p>Мають один корінь.</p><div class="ex">сім, сто, десять, третій</div></div>
+    <div class="tc" style="--c:#c99a6a"><h4>Складні</h4><p>Мають два і більше коренів, пишуться разом.</p><div class="ex">вісімнадцять, п’ятдесят, двісті</div></div>
+    <div class="tc" style="--c:#2b2420"><h4>Складені</h4><p>Складаються з двох і більше слів.</p><div class="ex">двадцять п’ять, одна друга, триста двадцять шостий</div></div>
+  </div>
+
+  <h3 class="sec">Головні правила узгодження</h3>
+  <div class="grid" id="theoryRules"></div>
+
+  <h3 class="sec">Розминка «Як правильно?» — натисніть на картку</h3>
+  <div class="how" id="how"></div>
+
+  <a href="#kitchen" class="big toKitchen">До кухні — готувати піцу!</a>
+</section>
+
+<p class="lead">Ви — піцайоло! Читайте чек, обирайте <b>правильне поєднання числівника з іменником</b> — і інгредієнт полетить на піцу. Помилилися? Нічого страшного: підкажемо й дамо спробувати ще раз.</p>
+
+<style>
+.kitchen{max-width:1240px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.kitchen{grid-template-columns:minmax(0,1fr);gap:16px}}
+.stage{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#f7e2bb 0,#ecc98f 60%,#d9ad6b 100%);box-shadow:inset 0 -14px 0 rgba(0,0,0,.08);aspect-ratio:1/1;display:grid;place-items:center;transition:background .6s}
+@media(max-width:860px){.stage{aspect-ratio:auto;padding:18px 0}}
+.peel{width:min(88%,480px);aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,#b97a3e 0 64%,#a0652f 65% 70%,transparent 71%);display:grid;place-items:center;position:relative}
+#pizza{width:96%;height:auto;display:block;animation:spin 80s linear infinite;filter:drop-shadow(0 10px 10px rgba(80,40,10,.35));transition:filter 1s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bounce{animation:bounce .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:scale(1)}35%{transform:scale(.92,1.06)}70%{transform:scale(1.05,.95)}100%{transform:scale(1)}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-12px) rotate(-2deg)}40%,80%{transform:translateX(12px) rotate(2deg)}}
+.pc{opacity:0}
+.on .pc{animation:drop .65s var(--d,0ms) both cubic-bezier(.3,1.5,.55,1)}
+@keyframes drop{from{opacity:0;transform:translateY(-240px) scale(1.5)}to{opacity:1;transform:none}}
+.spread .pc{transform-box:fill-box;transform-origin:center}
+.on.spread .pc{animation:spr .8s both cubic-bezier(.3,1.4,.5,1)}
+@keyframes spr{from{opacity:0;transform:scale(.1) rotate(-90deg)}to{opacity:1;transform:none}}
+.on.dust .pc{animation:dust .9s var(--d,0ms) both}
+@keyframes dust{from{opacity:0;transform:translateY(-60px)}to{opacity:.75;transform:none}}
+#crust{transition:fill 3s}
+.baked #crust,.baking #crust{fill:#b8692b}
+#burnt .pc{transition:opacity 3s}
+.baking #burnt .pc,.baked #burnt .pc{opacity:1}
+/* oven */
+.stage.baking{background:radial-gradient(circle at 50% 90%,#ffb347 0,#e8551e 30%,#5a1d0c 70%,#2a0e06 100%)}
+.stage.baking #pizza{filter:drop-shadow(0 0 30px #ff8a1c) brightness(1.05)}
+.flames{position:absolute;inset:auto 0 0 0;height:22%;display:flex;justify-content:space-around;align-items:flex-end;opacity:0;transition:opacity .4s;pointer-events:none}
+.baking .flames{opacity:1}
+.flames i{width:9%;height:70%;background:radial-gradient(ellipse at 50% 100%,#fff3a0 0,#ffb300 35%,#ff5a00 70%,transparent 72%);border-radius:50% 50% 40% 40%;animation:flick .35s ease-in-out infinite alternate}
+.flames i:nth-child(odd){animation-duration:.5s;height:55%}
+@keyframes flick{from{transform:scaleY(.8) skewX(-4deg)}to{transform:scaleY(1.15) skewX(5deg)}}
+.arch{position:absolute;inset:0;border:clamp(14px,3vw,26px) solid #8d3b22;border-bottom:0;border-radius:50% 50% 0 0/40% 40% 0 0;opacity:0;transition:opacity .4s;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.15) 22px 24px)  border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.baking .arch{opacity:1}
+.steam{position:absolute;left:50%;top:40%;width:100%;height:0;pointer-events:none;opacity:0}
+.baking .steam,.baked .steam{opacity:1}
+.steam i{position:absolute;bottom:0;width:34px;height:70px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.85),transparent 70%);animation:steam 2.4s ease-in infinite}
+@keyframes steam{from{transform:translateY(0) scale(.5);opacity:0}25%{opacity:.9}to{transform:translateY(-170px) scale(1.6);opacity:0}}
+.timer{position:absolute;top:14px;right:14px;background:#fff;color:var(--tom);font:900 clamp(26px,5vw,40px)/1 Nunito;border-radius:18px;padding:8px 16px;box-shadow:0 5px 0 #b82a20;display:none}
+.baking .timer{display:block}
+.pop{position:absolute;left:50%;top:44%;font:clamp(36px,8vw,64px)/1 Lobster,serif;color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);pointer-events:none;white-space:nowrap;animation:pop 1.1s both cubic-bezier(.3,1.6,.5,1);z-index:5}
+.pop.bad{color:#ffb4a8}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.2) rotate(-12deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-110%) scale(1);opacity:0}}
+</style>
+<main class="kitchen" id="kitchen">
+  <div class="stage" id="stage">
+    <div class="arch"></div>
+    <div class="peel" id="peel">
+      <svg id="pizza" viewBox="0 0 400 400" aria-label="Піца"></svg>
+      <div class="steam"><i style="left:-30%"></i><i style="left:-10%;animation-delay:.6s"></i><i style="left:8%;animation-delay:1.2s"></i><i style="left:25%;animation-delay:.3s"></i><i style="left:-22%;animation-delay:1.7s"></i></div>
+    </div>
+    <div class="flames"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="timer" id="timer">3</div>
+  </div>
+
+<style>
+.panel{display:grid;gap:16px}
+.ticket{background:#fff;border-radius:6px;padding:20px 20px 26px;position:relative;box-shadow:0 8px 20px rgba(90,45,10,.15);--z:radial-gradient(circle at 10px 0,transparent 9px,#fff 10px);}
+.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:var(--z);background-size:20px 12px}
+.tHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px dashed var(--line);padding-bottom:10px;margin-bottom:12px;font-weight:800;font-size:15px;color:#8a6a50}
+.tTask{font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3}
+.tTask em{font-style:normal;color:var(--tom);background:#ffe9e4;border-radius:8px;padding:0 6px}
+.tAsk{margin:10px 0 0;color:#7a5a40;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 16px;min-height:56px;font-weight:800;font-size:clamp(17px,2.4vw,20px);transition:transform .15s,border-color .15s,background .15s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--chs)}
+.opt svg{width:36px;height:36px;flex:none}
+.opt.ok{background:#e3f6dc;border-color:var(--bas)}
+.opt.bad{background:#ffe3df;border-color:var(--tom);animation:shake .4s;opacity:.75;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{border-radius:18px;padding:14px 16px;font-weight:600;display:none}
+.fb.show{display:block;animation:spr .4s both}
+.fb.good{background:#e3f6dc;border-left:8px solid var(--bas)}
+.fb.err{background:#fff0d1;border-left:8px solid var(--chs)}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots i{width:26px;height:26px;border-radius:50%;background:#f1dcb7;display:grid;place-items:center;font:900 12px Nunito;font-style:normal;color:#9a7a5a}
+.dots i.done{background:var(--bas);color:#fff}
+.dots i.now{background:var(--chs);color:var(--ink);transform:scale(1.15)}
+.big{border:0;border-radius:20px;padding:16px 22px;min-height:56px;font-weight:900;font-size:clamp(18px,2.6vw,22px);background:var(--tom);color:#fff;box-shadow:0 6px 0 #a5261c;width:100%}
+.big:active{transform:translateY(4px);box-shadow:0 2px 0 #a5261c}
+.big.green{background:var(--bas);box-shadow:0 6px 0 #2a6626}
+.hidden{display:none!important}
+.recipe{background:#fff;border-radius:18px;padding:14px 18px;font-size:15px}
+.recipe h3{font-size:22px;color:var(--tom);margin-bottom:6px}
+.recipe ol{margin:0;padding-left:22px;columns:2 220px;column-gap:24px}
+.recipe li{break-inside:avoid;color:#a08870}
+.recipe li.got{color:var(--ink);font-weight:800}
+</style>
+  <div class="panel">
+    <div class="dots" id="dots" aria-label="Прогрес"></div>
+    <div class="ticket" id="ticket">
+      <div class="tHead"><span id="tNo">Чек №1</span><span id="tClient"></span></div>
+      <div class="tTask" id="tTask"></div>
+      <p class="tAsk">Оберіть правильне поєднання:</p>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="big hidden" id="bakeBtn">Відправити в піч!</button>
+    <button class="big green hidden" id="bossBtn">До фінального боса: тести НМТ</button>
+    <div class="recipe"><h3>Рецепт «Граматична»</h3><ol id="recipe"></ol></div>
+  </div>
+</main>
+
+<style>
+.boss{background:var(--bas);color:#fff;margin-top:32px;padding:40px 0 56px}
+.boss>div{max-width:1000px;margin:auto;padding:0 16px}
+.boss h2{font-size:clamp(32px,6vw,52px);text-shadow:3px 3px 0 #2a6626}
+.boss .sub{max-width:70ch;margin:8px 0 22px}
+.boss .sub a{color:#fff2b8;font-weight:800}
+.q{background:#fff;color:var(--ink);border-radius:24px;padding:20px;margin-bottom:18px;box-shadow:0 8px 0 #2a6626}
+.q h3{font:900 clamp(18px,2.6vw,21px)/1.35 Nunito;margin-bottom:12px}
+.q h3 span{display:inline-block;background:var(--tom);color:#fff;border-radius:10px;padding:0 10px;margin-right:8px}
+.q .sent{background:#fff7e6;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-style:italic}
+.ans{display:grid;gap:8px}
+.a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:16px;padding:10px 12px;min-height:52px;font-weight:700;font-size:17px}
+.a b{width:36px;height:36px;border-radius:10px;background:var(--chs);display:grid;place-items:center;font-weight:900}
+.a:hover:not(:disabled){border-color:var(--chs)}
+.a:disabled{cursor:default}
+.a small{display:none;font-weight:600;font-size:15px;color:#6a4a32;margin-top:4px;line-height:1.45}
+.lock .a small{display:block}
+.a.right{background:#e3f6dc;border-color:var(--bas)}.a.right b{background:var(--bas);color:#fff}
+.a.wrong{background:#ffe3df;border-color:var(--tom)}.a.wrong b{background:var(--tom);color:#fff}
+.result{background:var(--chs);color:var(--ink);border-radius:28px;padding:26px;text-align:center;box-shadow:0 8px 0 #d49a12;animation:spr .6s both}
+.result h3{font-size:clamp(28px,5vw,44px);margin-bottom:8px}
+.result p{margin:0 0 16px;font-weight:700}
+.result .big{max-width:360px}
+</style>
+<section class="boss hidden" id="boss">
+  <div>
+    <h2>Фінальний бос: тести НМТ</h2>
+    <p class="sub">Дванадцять завдань у форматі НМТ: одна правильна відповідь з п’яти (А–Д). Після вибору побачите пояснення до кожного варіанта. Завдання складено за зразком тестів розділу «Числівник» на <a href="https://zno.osvita.ua/ukrmova/tag-chislivnik_1/" target="_blank" rel="noopener">ЗНО-онлайн</a> і вашої презентації — там можна потренуватися ще.</p>
+    <div id="qs"></div>
+    <div id="res"></div>
+  </div>
+</section>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(58,31,18,.6);display:grid;place-items:center;padding:12px}
+.sheet{background:var(--bg);border-radius:28px;width:min(1040px,100%);max-height:calc(100dvh - 24px);overflow:auto;padding:22px;animation:spr .35s both}
+.sheet header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sheet h2{font-size:clamp(28px,5vw,42px);color:var(--tom)}
+.x{border:0;background:var(--tom);color:#fff;border-radius:14px;width:48px;height:48px;font-size:26px;font-weight:900;flex:none}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.rule{background:#fff;border-radius:20px;padding:16px;border-top:10px solid var(--c,var(--tom))}
+.rule h3{font:900 18px/1.25 Nunito;margin-bottom:6px}
+.rule p{margin:0 0 8px;font-size:15.5px}
+.rule .ex{background:#fff7e6;border-radius:12px;padding:8px 12px;font-weight:800;color:var(--tom);font-size:15.5px}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+footer{text-align:center;font-size:14px;color:#8a6a50;padding:24px 16px}
+</style>
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="Шпаргалка">
+  <div class="sheet">
+    <header><h2>Рецепт ідеального узгодження</h2><button class="x" id="closeBtn" aria-label="Закрити">×</button></header>
+    <div class="rules" id="rules"></div>
+  </div>
+</div>
+<footer>Граматична Піцерія · підготовка до НМТ з української мови</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=200;
+const ring=(n,r,o=0)=>Array.from({length:n},(_,k)=>{const a=(o+k*360/n)*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]});
+const pc=(x,y,inner,k=0,rot=0)=>`<g class="pc" style="--d:${k*90}ms"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot})">${inner}</g></g>`;
+
+const SH={
+ flour:'<circle r="3" fill="#fff"/>',
+ tomato:'<circle r="25" fill="#d93a2b"/><circle r="19" fill="#f2694f"/><circle cx="-7" cy="-4" r="3" fill="#ffe0a8"/><circle cx="6" cy="-6" r="3" fill="#ffe0a8"/><circle cx="0" cy="7" r="3" fill="#ffe0a8"/>',
+ mushroom:'<path d="M-17 3a17 15 0 0 1 34 0z" fill="#c99a6a"/><rect x="-6" y="2" width="12" height="13" rx="4" fill="#f4e4c8"/>',
+ pepperoni:'<circle r="17" fill="#a8231b"/><circle cx="-6" cy="-4" r="3" fill="#e06a5c"/><circle cx="6" cy="5" r="2.6" fill="#e06a5c"/><circle cx="3" cy="-8" r="2" fill="#e06a5c"/>',
+ olive:'<circle r="9" fill="none" stroke="#2b2420" stroke-width="6"/>',
+ basil:'<path d="M0-17C11-8 11 8 0 17C-11 8-11-8 0-17z" fill="#3f8f3a"/><path d="M0-15V15" stroke="#2a6a27" stroke-width="1.6"/>',
+ sauce:'<circle r="20" fill="#d93a2b"/>',cheese:'<circle r="20" fill="#ffc93c"/>'
+};
+const blob=(r,j,n=28)=>{let d='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2,rr=r+(k%2?j:-j*.4);d+=(k?'L':'M')+(C+rr*Math.cos(a)).toFixed(1)+' '+(C+rr*Math.sin(a)).toFixed(1)}return d+'Z'};
+
+let flour='';for(let k=0;k<70;k++){const a=k*2.4,r=20+(k*37%140);flour+=pc(C+r*Math.cos(a),C+r*Math.sin(a),SH.flour,k%10)}
+const L={
+ flour:`<g id="L-flour" class="dust">${flour}</g>`,
+ sauce:`<g id="L-sauce" class="spread"><g class="pc"><path d="${blob(156,5)}" fill="#cf3326"/><circle cx="150" cy="170" r="30" fill="#e04a36" opacity=".6"/><circle cx="250" cy="240" r="38" fill="#e04a36" opacity=".5"/></g></g>`,
+ cheese:`<g id="L-cheese" class="spread"><g class="pc"><path d="${blob(142,9,22)}" fill="#ffd25e"/><circle cx="170" cy="150" r="22" fill="#fff0a8" opacity=".8"/><circle cx="245" cy="215" r="28" fill="#fff0a8" opacity=".7"/><circle cx="160" cy="250" r="16" fill="#fff0a8" opacity=".8"/></g></g>`,
+ tomato:`<g id="L-tomato">${ring(4,88,45).map((p,k)=>pc(p[0],p[1],SH.tomato,k)).join('')}</g>`,
+ mushroom:`<g id="L-mushroom">${ring(6,118,10).map((p,k)=>pc(p[0],p[1],SH.mushroom,k,k*50)).join('')}</g>`,
+ pepperoni:`<g id="L-pepperoni">${[...ring(6,58,0),[C,C]].map((p,k)=>pc(p[0],p[1],SH.pepperoni,k)).join('')}</g>`,
+ olive:`<g id="L-olive">${ring(8,128,32).map((p,k)=>pc(p[0],p[1],SH.olive,k)).join('')}</g>`,
+ basil:`<g id="L-basil">${ring(6,96,0).map((p,k)=>pc(p[0],p[1],SH.basil,k,k*60+20)).join('')}</g>`
+};
+let burnt='';ring(14,150,7).concat(ring(9,70,20)).forEach((p,k)=>burnt+=`<g class="pc"><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${4+k%4}" fill="#9b5a1e" opacity=".55"/></g>`);
+$('pizza').innerHTML=`<circle id="crust" cx="200" cy="200" r="186" fill="#e9b46a"/><circle cx="200" cy="200" r="168" fill="#f5d896"/>${Object.values(L).join('')}<g id="burnt">${burnt}</g>`;
+
+const O=[
+ {ing:'flour',name:'Борошно',cl:'Тітка Оксана',t:'Замісіть тісто: <em>два (кілограм)</em> борошна',o:[
+  ['два кілограми',1,'Так! Після 2, 3, 4 іменник стоїть у Н. в. множини: (вони) кілограми.'],
+  ['два кілограма',0,'Пастка НМТ! «Кілограма» — Р. в. однини. Після 2, 3, 4 ставимо Н. в. множини: два (вони) кілограми.'],
+  ['два кілограмів',0,'Р. в. множини (кілограмів) — для числівників від 5. З «два» потрібен Н. в. множини.']]},
+ {ing:'sauce',name:'Томатний соус',cl:'Пан Тарас',t:'Налийте <em>півтора (літр)</em> томатного соусу',o:[
+  ['півтора літра',1,'Смакота! Дробові числівники (і півтора) вимагають Р. в. однини: (його) літра.'],
+  ['півтора літрів',0,'Із дробовими числівниками не буває Р. в. множини (крім «півтораста»). Правильно: півтора літра.'],
+  ['півтори літра',0,'«Півтори» — для іменників жіночого роду (півтори хвилини). Літр — чоловічого роду, тож «півтора».']]},
+ {ing:'cheese',name:'Пармезан',cl:'Студентка Ліна',t:'Посипте <em>тридцять три (грам)</em> пармезану',o:[
+  ['тридцять три грами',1,'Чудово! У складеному числівнику орієнтуємося на останнє слово: «три» → Н. в. множини.'],
+  ['тридцять три грама',0,'Р. в. однини тут хибний. Останнє слово «три» → Н. в. множини: грами.'],
+  ['тридцять три грамів',0,'Слово «тридцять» не вирішує! Дивимося на останнє слово «три» → тридцять три грами.']]},
+ {ing:'tomato',name:'Помідори',cl:'Бабуся Галя',t:'Викладіть <em>чотири (помідор)</em>',o:[
+  ['чотири помідори',1,'Хрусь! 4 + Н. в. множини: (вони) помідори.'],
+  ['чотири помідора',0,'Р. в. однини після 4 — помилка. Правильно: чотири помідори.'],
+  ['чотири помідор',0,'Форма «помідор» у множині — розмовна й ненормативна (правильно: п’ять помідорів). А після 4 — Н. в. множини: помідори.']]},
+ {ing:'mushroom',name:'Гриби',cl:'Дідусь Петро',t:'Додайте <em>шість (гриб)</em>',o:[
+  ['шість грибів',1,'Браво! Від 5 і більше — Р. в. множини: (їх) грибів.'],
+  ['шість гриби',0,'Н. в. множини вживаємо лише після 2, 3, 4. Після 6 — Р. в. множини: грибів.'],
+  ['шість гриба',0,'Р. в. однини — для дробових числівників. Після 6 — Р. в. множини: грибів.']]},
+ {ing:'pepperoni',name:'Пепероні',cl:'Тренер Максим',t:'Підрум’яньте пепероні <em>півтори (хвилина)</em>',o:[
+  ['півтори хвилини',1,'Ням! «Півтори» + жіночий рід, Р. в. однини: (її) хвилини.'],
+  ['півтори хвилин',0,'Дробовий числівник + Р. в. однини, а не множини. Правильно: півтори хвилини.'],
+  ['півтора хвилини',0,'«Півтора» — для чоловічого й середнього роду. Хвилина — жіночого: півтори хвилини.']]},
+ {ing:'olive',name:'Оливки',cl:'Шеф Вероніка',t:'Оливки із солоністю <em>дві цілих і чотири десятих (відсоток)</em>',o:[
+  ['відсотка',1,'Точно! Число дробове (2,4), тож іменник — у Р. в. однини: відсотка.'],
+  ['відсотків',0,'Дробові числівники не вимагають Р. в. множини. Правильно: дві цілих і чотири десятих відсотка.'],
+  ['відсотки',0,'Слово «чотири» тут частина дробу «десятих», а не ціле число. Дробові → Р. в. однини: відсотка.']]},
+ {ing:'basil',name:'Базилік',cl:'Офіціант Ілля',t:'<em>Обидва (кухар)</em> прикрашають піцу базиліком',o:[
+  ['обидва кухарі',1,'Ідеально! «Обидва, обидві» поводяться як «два»: Н. в. множини — кухарі.'],
+  ['обидва кухаря',0,'Поширена помилка! Р. в. однини хибний. Обидва + Н. в. множини: кухарі.'],
+  ['обидва кухарів',0,'Р. в. множини — для 5 і більше. «Обидва» = «два»: обидва кухарі.']]}
+];
+const GOOD=['Хрусь!','Смакота!','Браво!','Ням!','Пальчики оближеш!'],BAD=['Ой, підгоріло!','Ой-ой!','Пересолено!','Не те тісто!'];
+const RULES=[
+ ['var(--tom)','2, 3, 4 (і обидва, обидві)','Іменник у Н. в. множини (наголос часто як у Р. в. однини).','два помідори, три гриби, чотири шматки, обидва кухарі, обидві піци'],
+ ['var(--bas)','5 і більше','Іменник у Р. в. множини.','п’ять помідорів, десять грибів, сім печериць'],
+ ['var(--chs)','Складені числівники','Орієнтуємося на останнє слово.','двадцять два помідори, тридцять п’ять грибів, тисяча три абітурієнти'],
+ ['var(--crust)','Дробові числівники','Іменник у Р. в. однини. Виняток: півтораста + Р. в. множини (півтораста гривень).','півтора кілограма, дві третіх склянки, три цілих і п’ять десятих грама'],
+ ['#a8231b','Півтора чи півтори?','Півтора — з чоловічим і середнім родом, півтори — з жіночим.','півтора шматочка, півтора літра, півтори піци, півтори хвилини'],
+ ['#2b2420','З половиною, з третиною, з чвертю','Іменник узгоджуємо з цілим числом.','два з половиною шматки, три з половиною місяці, п’ять із чвертю годин'],
+ ['#3f8f3a','Один (і складені на один)','Узгоджується з іменником у роді, числі й відмінку.','один рецепт, одна піца, одне лате, двадцять одне замовлення'],
+ ['#c99a6a','Тисяча, мільйон, мільярд','Іменник завжди в Р. в. множини.','тисяча піц, мільйон гривень'],
+ ['#e04a36','Обережно, винятки!','Після 2, 3, 4 — Р. в. однини в іменниках із суфіксом -ин- та в тих, що мають різні основи в однині й множині.','два громадянина, три киянина, два друга (але: три грузини)']
+];
+
+let i=0,pts=0,miss=0;
+const dots=$('dots');
+function drawDots(){dots.innerHTML=O.map((o,k)=>`<i class="${k<i?'done':k===i?'now':''}">${k+1}</i>`).join('');
+ $('recipe').innerHTML=O.map((o,k)=>`<li class="${k<i?'got':''}">${o.name}${k<i?': '+o.done:''}</li>`).join('');
+ $('ordChip').textContent=`Замовлення ${Math.min(i+1,O.length)}/${O.length}`;$('ptsChip').textContent='★ '+pts}
+function icon(ing){return `<svg viewBox="-30 -30 60 60" aria-hidden="true">${SH[ing]}</svg>`}
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function render(){const o=O[i];miss=0;
+ $('tNo').textContent='Чек №'+(i+1);$('tClient').textContent='Клієнт: '+o.cl;$('tTask').innerHTML=o.t;
+ $('opts').innerHTML=shuffle(o.o).map(x=>`<button class="opt" data-ok="${x[1]}" data-h="${x[2].replace(/"/g,'&quot;')}">${icon(o.ing)}<span>${x[0]}</span></button>`).join('');
+ const fb=$('fb');fb.className='fb';drawDots();
+ const t=$('ticket');t.classList.remove('bounce');void t.offsetWidth;t.classList.add('bounce');}
+function pop(txt,bad){const p=document.createElement('div');p.className='pop'+(bad?' bad':'');p.textContent=txt;$('stage').append(p);setTimeout(()=>p.remove(),1200)}
+function anim(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+$('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const o=O[i],fb=$('fb');
+ if(b.dataset.ok==='1'){b.classList.add('ok');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+  $('L-'+o.ing).classList.add('on');anim($('peel'),'bounce');pop(GOOD[Math.floor(Math.random()*GOOD.length)]);
+  pts+=miss?1:2;o.done=b.textContent.trim();fb.className='fb show good';fb.textContent=b.dataset.h+(miss?' (+1 ★)':' (+2 ★)');
+  i++;drawDots();
+  setTimeout(()=>{if(i<O.length)render();else finishPrep()},1700);
+ }else{miss++;b.classList.add('bad');b.disabled=true;anim($('peel'),'shake');pop(BAD[Math.floor(Math.random()*BAD.length)],1);
+  fb.className='fb show err';fb.innerHTML='<b>Підказка:</b> ';fb.append(b.dataset.h+' Спробуйте ще раз!');}
+});
+function finishPrep(){$('opts').innerHTML='';$('tNo').textContent='Усі інгредієнти на місці!';$('tClient').textContent='';
+ $('tTask').innerHTML='Піца «Граматична» готова до випікання. <em>Вперед, у піч!</em>';document.querySelector('.tAsk').classList.add('hidden');
+ $('bakeBtn').classList.remove('hidden');$('ordChip').textContent='Усі 8 замовлень';
+ if(innerWidth<=860)$('stage').scrollIntoView({block:'start'})}
+$('bakeBtn').addEventListener('click',()=>{const s=$('stage'),bb=$('bakeBtn');bb.disabled=true;bb.textContent='Випікаємо…';
+ s.classList.add('baking');$('pizza').classList.add('baking');if(innerWidth<=860)s.scrollIntoView({block:'start'});
+ let t=3;$('timer').textContent=t;const iv=setInterval(()=>{t--;$('timer').textContent=t>0?t:'Дзинь!';if(t<=0)clearInterval(iv)},1000);
+ setTimeout(()=>{s.classList.remove('baking');s.classList.add('baked');$('pizza').classList.remove('baking');$('pizza').classList.add('baked');
+  pop('Смакота!');confetti();bb.classList.add('hidden');$('bossBtn').classList.remove('hidden');
+  $('tNo').textContent='Готово!';$('tTask').innerHTML=`Рум’яна піца вже на столі. Ви заробили <em>${pts} ★ з 16</em>. Тепер — фінальний бос!`;},3200)});
+$('bossBtn').addEventListener('click',()=>{$('boss').classList.remove('hidden');$('boss').scrollIntoView()});
+function confetti(){const cols=['#e23b2e','#ffc93c','#3f8f3a','#fff','#c8843f'];for(let k=0;k<90;k++){const c=document.createElement('i');c.className='confetti';
+ c.style.cssText=`left:${Math.random()*100}vw;background:${cols[k%5]};animation-duration:${1.8+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s;border-radius:${k%3?'2px':'50%'}`;document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+
+/* tests */
+const Q=[
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['півтора року','Правильно: дробовий числівник + Р. в. однини.'],
+  ['чотири стільці','Правильно: 4 + Н. в. множини.'],
+  ['двадцять два учні','Правильно: останнє слово «два» → Н. в. множини.'],
+  ['три громадянина','Правильно: іменники із суфіксом -ин- (громадянин — громадяни) після 2–4 вживаємо в Р. в. однини.'],
+  ['два апельсина','ПОМИЛКА: після 2 — Н. в. множини: два апельсини.']],r:4},
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['п’ять десятих відсотків','ПОМИЛКА: дробовий числівник вимагає Р. в. однини — п’ять десятих відсотка.'],
+  ['двадцять два комп’ютери','Правильно: останнє слово «два» → Н. в. множини.'],
+  ['чотири з половиною роки','Правильно: «з половиною» — узгоджуємо з цілим числом «чотири».'],
+  ['шістдесят п’ять гривень','Правильно: останнє слово «п’ять» → Р. в. множини.'],
+  ['тисяча три абітурієнти','Правильно: останнє слово «три» → Н. в. множини.']],r:0},
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['чотири вікна','Правильно: Н. в. множини (вікна).'],
+  ['півтора гектара','Правильно: півтора + Р. в. однини чоловічого роду.'],
+  ['сто два кілометра','ПОМИЛКА: останнє слово «два» → Н. в. множини: сто два кілометри.'],
+  ['одна друга центнера','Правильно: дробовий числівник + Р. в. однини.'],
+  ['п’ять десятих мікрона','Правильно: дробовий числівник + Р. в. однини.']],r:2},
+ {q:'Граматично правильним є словосполучення',a:[
+  ['два з половиною року','Хибно: узгоджуємо з цілим «два» → два з половиною роки.'],
+  ['тридцять три грама','Хибно: останнє слово «три» → тридцять три грами.'],
+  ['обидва брата','Хибно: обидва + Н. в. множини → обидва брати.'],
+  ['двадцять чотири відсотки','ПРАВИЛЬНО: останнє слово «чотири» → Н. в. множини.'],
+  ['п’ять кілограм','Хибно: після 5 — Р. в. множини повної форми: п’ять кілограмів.']],r:3},
+ {q:'Прочитайте речення. Яке слово треба вставити на місці пропуску?',s:'Квартет утворюють чотири … .',a:[
+  ['виконавця','Хибно: Р. в. однини після 4 вжито помилково.'],
+  ['виконавців','Хибно: Р. в. множини — для числівників від 5.'],
+  ['виконавці','ПРАВИЛЬНО: чотири + Н. в. множини.'],
+  ['виконавцям','Хибно: давальний відмінок не підходить — словосполучення є підметом.'],
+  ['виконавцями','Хибно: орудний відмінок не підходить — словосполучення є підметом.']],r:2},
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['обидві сестри','Правильно: обидві + Н. в. множини.'],
+  ['три з половиною місяці','Правильно: узгоджуємо з цілим числом «три».'],
+  ['півтори доби','Правильно: «доба» жіночого роду → півтори + Р. в. однини.'],
+  ['чотири професори','Правильно: 4 + Н. в. множини.'],
+  ['двісті грам','ПОМИЛКА: після «двісті» — Р. в. множини повної форми: двісті грамів.']],r:4},
+ {q:'Закінчення -і має іменник у рядку',a:[
+  ['обидві дівчин..','Хибно: обидві дівчини — закінчення -и.'],
+  ['півтора тижн..','Хибно: півтора тижня — Р. в. однини, закінчення -я.'],
+  ['три учител..','ПРАВИЛЬНО: три учителі — Н. в. множини, закінчення -і.'],
+  ['чотири секунд..','Хибно: чотири секунди — закінчення -и.'],
+  ['п’ять дн..','Хибно: п’ять днів — Р. в. множини, закінчення -ів.']],r:2},
+ {q:'Граматично правильним є словосполучення',a:[
+  ['двадцять три перців','Хибно: останнє слово «три» → двадцять три перці.'],
+  ['три киянина','ПРАВИЛЬНО: іменники із суфіксом -ин- (киянин — кияни) після 2–4 стоять у Р. в. однини.'],
+  ['п’ять помідор','Хибно: правильна форма Р. в. множини — п’ять помідорів.'],
+  ['півтора кілограмів','Хибно: дробові → Р. в. однини: півтора кілограма.'],
+  ['обидва кухаря','Хибно: обидва + Н. в. множини: обидва кухарі.']],r:1},
+ {q:'Прочитайте речення. Яке слово треба вставити на місці пропуску?',s:'До НМТ залишилося півтори … .',a:[
+  ['місяця','Хибно: «місяць» — чоловічого роду, тож «півтора місяця».'],
+  ['тижня','Хибно: «тиждень» — чоловічого роду, тож «півтора тижня».'],
+  ['доби','ПРАВИЛЬНО: «доба» — жіночого роду → півтори доби.'],
+  ['днів','Хибно: дробові не вимагають Р. в. множини; та й «день» — чоловічого роду.'],
+  ['року','Хибно: «рік» — чоловічого роду, тож «півтора року».']],r:2},
+ {q:'Прочитайте речення. Яке слово треба вставити на місці пропуску?',s:'Для соусу візьміть три з половиною … олії.',a:[
+  ['ложок','Хибно: Р. в. множини потрібен після 5, а ціле число тут «три».'],
+  ['ложки','ПРАВИЛЬНО: «з половиною» — узгоджуємо з цілим «три» → Н. в. множини.'],
+  ['ложка','Хибно: Н. в. однини не узгоджується з «три».'],
+  ['ложкою','Хибно: орудний відмінок тут недоречний.'],
+  ['ложці','Хибно: давальний чи місцевий відмінок тут недоречні.']],r:1},
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['двадцять один учень','Правильно: «один» узгоджується з іменником у роді, числі й відмінку.'],
+  ['тридцять одна гривня','Правильно: «одна» узгоджується з іменником жіночого роду.'],
+  ['тисяча гривень','Правильно: тисяча + Р. в. множини.'],
+  ['півтораста гривні','ПОМИЛКА: «півтораста» — єдиний дробовий числівник із Р. в. множини: півтораста гривень.'],
+  ['двадцять одне замовлення','Правильно: «одне» узгоджується з іменником середнього роду.']],r:3},
+ {q:'Помилку в узгодженні числівника з іменником допущено в рядку',a:[
+  ['два студенти','Правильно: 2 + Н. в. множини.'],
+  ['три грузини','Правильно: «грузин» не має суфікса -ин- (у множині — грузини), тож звичайний Н. в. множини.'],
+  ['чотири селянина','Правильно: суфікс -ин- (селянин — селяни) → Р. в. однини.'],
+  ['два друга','Правильно: «друг — друзі» мають різні основи → Р. в. однини.'],
+  ['чотири стільця','ПОМИЛКА: після 4 — Н. в. множини: чотири стільці.']],r:4}
+];
+const LET='АБВГД';let score=0,answered=0;
+$('qs').innerHTML=Q.map((q,n)=>`<div class="q" data-n="${n}"><h3><span>${n+1}</span>${q.q}</h3>${q.s?`<p class="sent">${q.s}</p>`:''}<div class="ans">${q.a.map((a,k)=>`<button class="a" data-k="${k}"><b>${LET[k]}</b><span>${a[0]}<small>${a[1]}</small></span></button>`).join('')}</div></div>`).join('');
+$('qs').addEventListener('click',e=>{const b=e.target.closest('.a');if(!b||b.disabled)return;const box=b.closest('.q'),q=Q[+box.dataset.n],k=+b.dataset.k;
+ box.classList.add('lock');box.querySelectorAll('.a').forEach(x=>x.disabled=true);
+ box.querySelectorAll('.a')[q.r].classList.add('right');if(k!==q.r)b.classList.add('wrong');else{score++;confetti()}
+ answered++;if(answered===Q.length)showRes()});
+function showRes(){const N=Q.length,t=score>=11?'Шеф-піцайоло НМТ!':score>=9?'Су-шеф граматики!':score>=6?'Кухар-практикант':'Помічник на кухні';
+ $('res').innerHTML=`<div class="result"><h3>Ви отримали ${score}/${N} балів і звання «${t}»</h3><p>У піцерії: ${pts} ★ з 16. ${score<N?'Зазирніть у «Рецепт узгодження» і спробуйте ще раз!':'Неперевершено — ви готові до НМТ!'}</p><button class="big" id="again">Нова зміна в піцерії</button></div>`;
+ $('again').addEventListener('click',()=>location.reload());if(score===N)confetti();$('res').scrollIntoView({block:'center'})}
+
+/* cheat sheet */
+$('rules').innerHTML=RULES.map(r=>`<div class="rule" style="--c:${r[0]}"><h3>${r[1]}</h3><p>${r[2]}</p><div class="ex">${r[3]}</div></div>`).join('');
+$('theoryRules').innerHTML=RULES.map(r=>`<div class="tc" style="--c:${r[0]}"><h4>${r[1]}</h4><p>${r[2]}</p><div class="ex">${r[3]}</div></div>`).join('');
+const HOW=[['Два сири чи два сира?','два сири','Після 2 — Н. в. множини.'],['Двадцять три перці чи перців?','двадцять три перці','Останнє слово «три» → Н. в. множини.'],['П’ять помідор чи помідорів?','п’ять помідорів','Після 5 — Р. в. множини повної форми.'],['Двісті грам чи грамів?','двісті грамів','Форма «грам» у Р. в. множини — розмовна.'],['Півтора кілограма чи кілограмів?','півтора кілограма','Дробові → Р. в. однини.'],['Три з половиною ложки чи ложок?','три з половиною ложки','Узгоджуємо з цілим «три».']];
+$('how').innerHTML=HOW.map(h=>`<button class="flip">${h[0]}<small class="tap">Торкніться, щоб перевірити</small><span class="fa">${h[1]}</span><small class="fa">${h[2]}</small></button>`).join('');
+$('how').addEventListener('click',e=>{const f=e.target.closest('.flip');if(f)f.classList.toggle('open')});
+const m=$('modal');
+$('cheatBtn').addEventListener('click',()=>{m.classList.remove('hidden');$('closeBtn').focus()});
+$('closeBtn').addEventListener('click',()=>m.classList.add('hidden'));
+m.addEventListener('click',e=>{if(e.target===m)m.classList.add('hidden')});
+addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.add('hidden')});
+
+render();
+}
+</script>
+</body>
+</html>
